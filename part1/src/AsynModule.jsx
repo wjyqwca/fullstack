@@ -16,9 +16,10 @@ export default () => {
         setAll(allClicks.concat('L'))
         const updatedLeft = left + 1
         setLeft(updatedLeft)
-        console.log("left:", left)
         setTotal(updatedLeft + right)
-        console.log("total:", total)  //仍少一次
+        //均少一次，原因：状态更新是异步的
+        console.log("left:", left)
+        console.log("total:", total)
     }
 
     const handleRightClick = () => {

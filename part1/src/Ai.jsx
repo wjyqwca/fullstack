@@ -20,4 +20,4 @@ export default () => {
             <Button onClick={reset} text={"zero"} />  {/* 置零 */}
         </>
     )
-}  
+}
