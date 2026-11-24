@@ -21,7 +21,11 @@ export default ({ course }) => {
 
     return (
         <>
+<<<<<<< HEAD
             <h2>Course Information(confict-test--demo分支)</h2>
+=======
+            <h2>Course Information(git-test)</h2>
+>>>>>>> git-test
             <ul>
                 {notes.map(part => <li key={part.id}>{part.name}</li>)}
             </ul>
