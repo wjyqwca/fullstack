@@ -21,7 +21,7 @@ export default ({ course }) => {
 
     return (
         <>
-            <h2>Course Information</h2>
+            <h2>Course Information(confict-test--demo分支)</h2>
             <ul>
                 {notes.map(part => <li key={part.id}>{part.name}</li>)}
             </ul>
