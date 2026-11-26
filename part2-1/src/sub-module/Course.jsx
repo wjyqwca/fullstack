@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState } from 'react'; //useEffect登场，获取数据移动到React组件
 
 export default ({ course }) => {
-    const [notes, setNotes] = useState(course.parts);
+    const [notes, setNotes] = useState(course);
     // //数组函数式方法--reduce
     // const total = parts.reduce((s, p) => {
     //     console.log('what is happening', s, p)
@@ -11,7 +11,6 @@ export default ({ course }) => {
     const addNote = (e) => {
         e.preventDefault()
         console.log('button clicked', (e.target))
-
     }
 
     const handleNoteChange = (event) => {
@@ -21,11 +20,7 @@ export default ({ course }) => {
 
     return (
         <>
-<<<<<<< HEAD
             <h2>Course Information(confict-test--demo分支)</h2>
-=======
-            <h2>Course Information(git-test)</h2>
->>>>>>> git-test
             <ul>
                 {notes.map(part => <li key={part.id}>{part.name}</li>)}
             </ul>

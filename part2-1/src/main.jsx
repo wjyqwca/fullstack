@@ -1,11 +1,8 @@
 import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
+import Course from './sub-module/Course.jsx'
+import AxiosGet from './sub-module/Axios1.jsx'
+import AxiosPost from './sub-module/AxiosPost.jsx'
 
+createRoot(document.getElementById('root')).render(<AxiosGet />)
 
-const root = createRoot(document.getElementById('root'));
-// ReactDOM.createRoot(document.getElementById('root')).render(<App />)
-root.render(
-    <>
-        <App />
-    </>
-);
+createRoot(document.getElementById('root2')).render(<AxiosPost />)

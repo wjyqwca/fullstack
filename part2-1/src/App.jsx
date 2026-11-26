@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import Course from './sub-module/Course.jsx'
 
 export default () => {
