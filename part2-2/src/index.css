@@ -1,0 +1,18 @@
+h1 {
+    color: green;
+
+    font-style: italic;
+}
+
+li {
+    color: grey;
+    padding-top: 3px;
+    font-size: 15px;
+}
+
+/* 类选择器的优先级高于标签选择器 */
+.note {
+    color: rgb(24, 91, 235);
+    padding-top: 5px;
+    font-size: 15px;
+}
