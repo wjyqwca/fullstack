@@ -1,0 +1,36 @@
+{
+  "notes": [
+    {
+      "content": "reducer defines how redux store works",
+      "important": true,
+      "id": "1"
+    },
+    {
+      "content": "state of store can contain any data",
+      "important": true,
+      "id": "2"
+    },
+    {
+      "content": "发送到",
+      "important": true,
+      "id": "zxk2bBsX7-M"
+    },
+    {
+      "content": "发射点发s",
+      "important": false,
+      "id": "cgGedYVsSgs"
+    },
+    {
+      "content": "发送到发生",
+      "important": true,
+      "id": "9WNggWRTrrQ",
+      "importance": true
+    },
+    {
+      "content": "fjiasjhof",
+      "important": false,
+      "id": "wJPHMR6zAgQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

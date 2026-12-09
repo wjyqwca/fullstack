@@ -5,14 +5,14 @@ import Footer from './components/Footer.jsx'
 
 
 export default () => {
-  const [notes, setNotes] = useState([])
+  const [notes, setNotes] = useState(null)
   const [input, setInput] = useState('')
   //只拿一次数据并赋值给状态变量
   useEffect(() => {
     noteService.getAll()
       .then(response => {
         console.log('get: ', response)
-        setNotes(response)
+        setNotes(response || []);
       })
   }, [])
 
