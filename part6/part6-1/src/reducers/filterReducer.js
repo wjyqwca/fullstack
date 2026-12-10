@@ -18,11 +18,16 @@ const filterReducer = createSlice({
     }
 })
 
+/*
+ * thunk 动作：configureStore 内置了 redux-thunk，dispatch 它会把这个函数交给中间件执行，
+ * 并把 dispatch 和 getState 作为参数传进来
+ */
 export const filterByImportant = (filter) => {
-    return async (dispatch) => {
+    return (dispatch, getState) => {
+        //filter 没变化就没有必要 dispatch，避免订阅者多余的重渲染
+        if (getState().filter === filter) return
         dispatch(filterReducer.actions.filterByImportant(filter))
     }
 }
 
-// export const { filterByImportant } = filterReducer.actions
 export default filterReducer.reducer

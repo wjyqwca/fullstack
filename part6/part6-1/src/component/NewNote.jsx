@@ -1,25 +1,30 @@
 /*
-    新增note
+    新增note：提交走 React Query 的 useMutation，不再 dispatch 到 Redux
 */
-import { useDispatch } from 'react-redux'
-import { createNote } from '../reducers/noteReducer'
-import noteService from "../services/note.js"
+import { useNewNote } from '../hooks/useNotes.js'
 
 const NewNote = () => {
-    const dispatch = useDispatch()
+    const newNote = useNewNote()
 
-    const addNote = async (event) => {
+    const addNote = (event) => {
         event.preventDefault()
-        const content = event.target.note.value
-        event.target.note.value = '' //清空输入框
-        dispatch(createNote(content))
+        const input = event.target.note
+        const content = input.value.trim()
+        if (!content) return
+        newNote.mutate(content, {
+            //服务端保存成功后再清空输入框，失败时保留用户输入
+            onSuccess: () => { input.value = '' }
+        })
     }
 
     return (
-        <form onSubmit={addNote}>
-            <input name="note" />
-            <button type="submit">add</button>
-        </form>
+        <>
+            <form onSubmit={addNote}>
+                <input name="note" />
+                <button type="submit" disabled={newNote.isPending}>add</button>
+            </form>
+            {newNote.isError && <p style={{ color: 'red' }}>add note failed: {newNote.error.message}</p>}
+        </>
     )
 }
 
